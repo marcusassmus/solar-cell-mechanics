@@ -1,0 +1,1057 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     37735,       1049]
+NotebookOptionsPosition[     37426,       1035]
+NotebookOutlinePosition[     37771,       1050]
+CellTagsIndexPosition[     37728,       1047]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "\[Equal]"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"4", "-", "PUNKT", "-", "BIEGUNG"}], " ", "&"}], " ", 
+     "WEIBULL"}], "-", "BAND"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+  "(*", "\"\<\nAutor: Marcus A\[SZ]mus\nInstitut: Fraunhofer ISE\nOriginal: \
+August 2010 (MMA 7)\nRevision: Mai 2015 (MMA 10.1)\n\>\"", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "\[Equal]"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"TEIL", " ", "1"}], ":", " ", "GEOMETRIE"}], ",", " ", 
+     RowBox[{
+      RowBox[{"MATERIAL", " ", "&"}], " ", "ANALYTISCHE", " ", "MECHANIK"}]}],
+     " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", 
+     "\"\<=== TEIL 1: Physikalische Parameter und Mechanik ===\>\"", "]"}], 
+    ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Eingabeparameter", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Einheiten", ":", "N"}], ",", "mm", ",", "MPa"}], ")"}]}], " ",
+     "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Ftotal", "=", "10"}], ";", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+     "Gesamte", " ", "aufgebrachte", " ", "Kraft", " ", "in", " ", "Newton"}],
+      " ", "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"L1", "=", "120"}], ";", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{"\[CapitalADoubleDot]u\[SZ]erer", " ", "Auflagerabstand", " ", 
+      RowBox[{"(", 
+       RowBox[{"Support", " ", "Span"}], ")"}]}], " ", "*)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{"L2", "=", "60"}], ";", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{"Innerer", " ", "Stempelabstand", " ", 
+      RowBox[{"(", 
+       RowBox[{"Load", " ", "Span"}], ")"}]}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"w", "=", "156"}], ";", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+      RowBox[{"Breite", " ", "der", " ", "Solarzelle"}], ",", " ", 
+      RowBox[{"alternativ", ":", " ", "156"}], ",", " ", "166", ",", " ", 
+      "182", ",", " ", "210"}], " ", "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"t", "=", "0.18"}], ";"}], " ", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Dicke", " ", "der", " ", 
+      RowBox[{"Solarzelle", "/", "Wafer"}]}], ",", " ", 
+     RowBox[{"Bereich", ":", " ", 
+      RowBox[{
+       RowBox[{"0.15", " ", "..."}], ".", " ", "0.3"}]}]}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Emod", "=", "163000"}], ";", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+      RowBox[{
+      "Elastizit\[ADoubleDot]tsmodul", " ", "von", " ", "polykristallinem", 
+       " ", "Silizium", " ", 
+       RowBox[{"(", "MPa", ")"}]}], ",", " ", 
+      RowBox[{"Voigt", "-", "Reuss", "-", 
+       RowBox[{"Hill", " ", "Mittelwert"}]}]}], " ", "*)"}], 
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{"Berechnete", " ", "geometrische", " ", "Hilfswerte"}], "*)"}], 
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"a", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"L1", "-", "L2"}], ")"}], "/", "2"}]}], ";", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+     "Abstand", " ", "vom", " ", "\[ADoubleDot]u\[SZ]eren", " ", "Auflager", 
+      " ", "zum", " ", "inneren", " ", "Stempel"}], " ", "*)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{"P", "=", 
+     RowBox[{"Ftotal", "/", "2"}]}], ";", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{"Last", " ", "pro", " ", "innerem", " ", "Stempel"}], " ", 
+     "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+     "Fl\[ADoubleDot]chentr\[ADoubleDot]gheitsmoment", " ", "f\[UDoubleDot]r",
+       " ", "rechteckigen", " ", "Querschnitt"}], " ", "*)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{"Izz", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"w", "*", 
+        RowBox[{"t", "^", "3"}]}], ")"}], "/", "12"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Flexural", " ", "Rigidity", " ", 
+     RowBox[{"(", "Biegesteifigkeit", ")"}]}], " ", "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"EI", "=", 
+     RowBox[{"Emod", "*", "Izz"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Maximale", " ", "mechanische", " ", "Zugspannung", " ", "im", " ", 
+     "konstanten", " ", "Momentenbereich"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"sigmaMaxAnalytisch", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"3", "*", "Ftotal", "*", "a"}], ")"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"w", "*", 
+        RowBox[{"t", "^", "2"}]}], ")"}]}]}], ";"}], "\[IndentingNewLine]", 
+   "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Biegesteifigkeit (EI): \>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{"EI", ",", "6"}], "]"}], ",", "\"\< N*mm\.b2\>\""}], "]"}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Analytische Maximalspannung (sigma_max): \>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{"sigmaMaxAnalytisch", ",", "4"}], "]"}], ",", 
+      "\"\< MPa\\n\>\""}], "]"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"TEIL", " ", "2"}], ":", " ", 
+     RowBox[{
+     "BIEGELINIE", " ", "\[CapitalUDoubleDot]BER", " ", 
+      "DIFFERENTIALGLEICHUNG", " ", 
+      RowBox[{"(", 
+       RowBox[{"Vereinfachung", " ", "als", " ", "Balken"}], ")"}]}]}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", 
+     "\"\<=== TEIL 2: L\[ODoubleDot]sung der Balkengleichung ===\>\"", "]"}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"L\[ODoubleDot]sen", " ", "der", " ", "Euler"}], "-", 
+     "Bernoulli", "-", 
+     RowBox[{"Gleichung", " ", "mittels", " ", "Dirac"}], "-", 
+     RowBox[{"Delta", " ", "f\[UDoubleDot]r", " ", "Punktlasten"}]}], "*)"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"loesung", "=", 
+     RowBox[{"DSolve", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"y", "''''"}], "[", "x", "]"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"P", "/", "EI"}], ")"}], "*", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"DiracDelta", "[", 
+              RowBox[{"x", "-", "a"}], "]"}], "+", 
+             RowBox[{"DiracDelta", "[", 
+              RowBox[{"x", "-", 
+               RowBox[{"(", 
+                RowBox[{"L1", "-", "a"}], ")"}]}], "]"}]}], ")"}]}]}], ",", 
+         RowBox[{
+          RowBox[{"y", "[", "0", "]"}], "\[Equal]", "0"}], ",", 
+         RowBox[{
+          RowBox[{"y", "[", "L1", "]"}], "\[Equal]", "0"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"y", "''"}], "[", "0", "]"}], "\[Equal]", "0"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"y", "''"}], "[", "L1", "]"}], "\[Equal]", "0"}]}], "}"}], 
+       ",", 
+       RowBox[{"y", "[", "x", "]"}], ",", "x"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Extrahieren", " ", "der", " ", "Durchbiegungsfunktion"}], "*)"}],
+    "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"durchbiegungFunktion", "[", "x_", "]"}], "=", 
+     RowBox[{
+      RowBox[{"y", "[", "x", "]"}], "/.", 
+      RowBox[{"loesung", "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Maximale", " ", "elastische", " ", "Durchbiegung", " ", "in", " ", "der",
+      " ", "Probenmitte", " ", 
+     RowBox[{"(", 
+      RowBox[{"x", "=", 
+       RowBox[{"L1", "/", "2"}]}], ")"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"maxDeflection", "=", 
+     RowBox[{"durchbiegungFunktion", "[", 
+      RowBox[{"L1", "/", "2"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Maximale Durchbiegung in der Mitte (y_max): \>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{"maxDeflection", ",", "4"}], "]"}], ",", "\"\< mm\\n\>\""}], 
+     "]"}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Plot", " ", "1"}], ":", 
+     RowBox[{"Verformungskurve", " ", "erzeugen"}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"plotBiegelinie", "=", 
+     RowBox[{"Plot", "[", 
+      RowBox[{
+       RowBox[{"durchbiegungFunktion", "[", "x", "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", "0", ",", "L1"}], "}"}], ",", 
+       RowBox[{"PlotStyle", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"Red", ",", "Thick"}], "}"}]}], ",", 
+       RowBox[{"AxesLabel", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{
+         "\"\<Position x (mm)\>\"", ",", "\"\<Durchbiegung y (mm)\>\""}], 
+         "}"}]}], ",", 
+       RowBox[{
+       "PlotLabel", "\[Rule]", 
+        "\"\<Biegelinie der Solarzelle im 4-Punkt-Biegetest\>\""}], ",", 
+       RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", 
+       RowBox[{"ImageSize", "\[Rule]", "Large"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"TEIL", " ", "3"}], ":", 
+        RowBox[{"WEIBULL", "-", "STATISTIK"}]}], "&"}], " ", "BOOTSTRAP"}], 
+     "-", "KONFIDENZB\[CapitalADoubleDot]NDER"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", 
+     "\"\<=== TEIL 3: Weibull-Festigkeitsanalyse & \
+Monte-Carlo-B\[ADoubleDot]nder ===\>\"", "]"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Experimentelle", " ", "Bruchspannungen", " ", "aus", " ", "einer", " ", 
+     "Testreihe", " ", 
+     RowBox[{"(", 
+      RowBox[{"Beispielwerte", " ", "in", " ", "MPa"}], ")"}]}], " ", "*)"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"bruchDaten", "=", 
+     RowBox[{"{", 
+      RowBox[{
+      "120.5", ",", "135.2", ",", "142.0", ",", "148.7", ",", "155.1", ",", 
+       "160.3", ",", "168.9", ",", "175.4", ",", "188.2", ",", "210.5"}], 
+      "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"nProben", "=", 
+     RowBox[{"Length", "[", "bruchDaten", "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Parametersch\[ADoubleDot]tzung", " ", "der", " ", "2"}], "-", 
+     RowBox[{"parametrigen", " ", "Weibull"}], "-", "Verteilung"}], " ", 
+    "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"schaetzung", "=", 
+     RowBox[{"FindDistributionParameters", "[", 
+      RowBox[{"bruchDaten", ",", 
+       RowBox[{"WeibullDistribution", "[", 
+        RowBox[{"m", ",", "sigma0"}], "]"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Werte", " ", "f\[UDoubleDot]r", " ", "den", " ", "Formparameter", " ", 
+     RowBox[{"(", "m", ")"}], " ", "und", " ", "Skalenparameter", " ", 
+     RowBox[{"(", "sigma0", ")"}], " ", "extrahieren"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"weibullModul", "=", 
+     RowBox[{"m", "/.", "schaetzung"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"charFestigkeit", "=", 
+     RowBox[{"sigma0", "/.", "schaetzung"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Weibull-Modul (m): \>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{"weibullModul", ",", "4"}], "]"}]}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Charakteristische Festigkeit (sigma_0): \>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{"charFestigkeit", ",", "4"}], "]"}], ",", "\"\< MPa\\n\>\""}], 
+     "]"}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Definition", " ", "der", " ", "gefitteten", " ", "Verteilung", " ", 
+     "f\[UDoubleDot]r", " ", "Risikoberechnungen"}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"fittedDist", "=", 
+     RowBox[{"WeibullDistribution", "[", 
+      RowBox[{"weibullModul", ",", "charFestigkeit"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"-", "BOOTSTRAP"}]}], "-", 
+     RowBox[{"SIMULATION", " ", "F\[CapitalUDoubleDot]R", " ", "DIE", " ", 
+      RowBox[{"FEHLERB\[CapitalADoubleDot]NDER", "--"}]}], "-"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"nBootstrap", "=", "400"}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"Anzahl", " ", "der", " ", "Simulationsl\[ADoubleDot]ufe"}], 
+     "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"SeedRandom", "[", "42", "]"}], ";", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+     "Festgelegter", " ", "Seed", " ", "f\[UDoubleDot]r", " ", 
+      "Reproduzierbarkeit"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"bootstrapParams", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Quiet", "[", 
+        RowBox[{"FindDistributionParameters", "[", 
+         RowBox[{
+          RowBox[{"RandomVariate", "[", 
+           RowBox[{"fittedDist", ",", "nProben"}], "]"}], ",", 
+          RowBox[{"WeibullDistribution", "[", 
+           RowBox[{"mb", ",", "s0b"}], "]"}]}], "]"}], "]"}], ",", 
+       RowBox[{"{", "nBootstrap", "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "Funktionen", " ", "zur", " ", "Berechnung", " ", "der", " ", "oberen", 
+      " ", "und", " ", "unteren", " ", "95", "%"}], "-", "Konfidenzgrenzen"}],
+     "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"oberesBand", "[", "x_", "]"}], ":=", 
+     RowBox[{"Quantile", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"CDF", "[", 
+          RowBox[{
+           RowBox[{"WeibullDistribution", "[", 
+            RowBox[{
+             RowBox[{"mb", "/.", "bp"}], ",", 
+             RowBox[{"s0b", "/.", "bp"}]}], "]"}], ",", "x"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"bp", ",", "bootstrapParams"}], "}"}]}], "]"}], ",", 
+       "0.975"}], "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"unteresBand", "[", "x_", "]"}], ":=", 
+     RowBox[{"Quantile", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"CDF", "[", 
+          RowBox[{
+           RowBox[{"WeibullDistribution", "[", 
+            RowBox[{
+             RowBox[{"mb", "/.", "bp"}], ",", 
+             RowBox[{"s0b", "/.", "bp"}]}], "]"}], ",", "x"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"bp", ",", "bootstrapParams"}], "}"}]}], "]"}], ",", 
+       "0.025"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"TEIL", " ", "4"}], ":", "ANWENDUNG"}], "&"}], " ", 
+     "RISIKOBEWERTUNG"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", 
+     "\"\<=== TEIL 4: Zuverl\[ADoubleDot]ssigkeitsprognose ===\>\"", "]"}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Vorgabe", " ", "einer", " ", "hypothetischen", " ", "Betriebsspannung", 
+     " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"z", ".", "B", ".", "durch"}], " ", 
+       RowBox[{"Wind", "/", "Schneelast"}]}], ")"}]}], " ", "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"betriebsSpannung", "=", "80"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"bruchRisiko", "=", 
+     RowBox[{"CDF", "[", 
+      RowBox[{"fittedDist", ",", "betriebsSpannung"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"uBandWert", "=", 
+     RowBox[{"unteresBand", "[", "betriebsSpannung", "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"oBandWert", "=", 
+     RowBox[{"oberesBand", "[", "betriebsSpannung", "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{
+     "\"\<Ausfallwahrscheinlichkeit bei \>\"", ",", "betriebsSpannung", ",", 
+      "\"\< MPa Last: \>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{
+        RowBox[{"bruchRisiko", "*", "100"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", "2"}], "}"}]}], "]"}], ",", "\"\< %\>\""}], "]"}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{
+     "\"\<95%-Konfidenzintervall f\[UDoubleDot]r das Risiko: [\>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{
+        RowBox[{"uBandWert", "*", "100"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", "2"}], "}"}]}], "]"}], ",", "\"\< %, \>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{
+        RowBox[{"oBandWert", "*", "100"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", "2"}], "}"}]}], "]"}], ",", "\"\< %]\\n\>\""}], 
+     "]"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"TEIL", " ", "5"}], ":", 
+        RowBox[{"GRAFISCHE", " ", "AUSWERTUNG"}]}], " ", "&"}], " ", "PLOT"}],
+      "-", "ZUSAMMENBAU"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<=== TEIL 5: Grafische Auswertung ===\>\"", "]"}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "Berechne", " ", "empirische", " ", "Punkte", " ", "f\[UDoubleDot]r", 
+      " ", "den", " ", "Scatter"}], "-", "Plot"}], " ", "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"sortierteDaten", "=", 
+     RowBox[{"Sort", "[", "bruchDaten", "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"empirischeWkt", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"i", "-", "0.5"}], ")"}], "/", "nProben"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "1", ",", "nProben"}], "}"}]}], "]"}]}], ";"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"datenPunkte", "=", 
+     RowBox[{"Thread", "[", 
+      RowBox[{"{", 
+       RowBox[{"sortierteDaten", ",", "empirischeWkt"}], "}"}], "]"}]}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Plot", " ", "des", " ", "schattierten", " ", "95", "%", " ", 
+     "Konfidenzbandes"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"plotKonfidenzFlaeche", "=", 
+     RowBox[{"Plot", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"unteresBand", "[", "x", "]"}], ",", 
+         RowBox[{"oberesBand", "[", "x", "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", "50", ",", "250"}], "}"}], ",", 
+       RowBox[{"PlotStyle", "\[Rule]", "None"}], ",", 
+       RowBox[{"Filling", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"1", "\[Rule]", 
+          RowBox[{"{", "2", "}"}]}], "}"}]}], ",", 
+       RowBox[{"FillingStyle", "\[Rule]", 
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Opacity", "[", "0.15", "]"}], ",", "Blue"}], "]"}]}], ",", 
+       RowBox[{"PlotRange", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"50", ",", "250"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Plot", " ", "der", " ", "theoretischen", " ", "Weibull"}], "-", 
+     "Kurve"}], " ", "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"plotTheorieKurve", "=", 
+     RowBox[{"Plot", "[", 
+      RowBox[{
+       RowBox[{"CDF", "[", 
+        RowBox[{"fittedDist", ",", "x"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"x", ",", "50", ",", "250"}], "}"}], ",", 
+       RowBox[{"PlotStyle", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"Red", ",", "Thick"}], "}"}]}], ",", 
+       RowBox[{"AxesLabel", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{
+         "\"\<Spannung \[Sigma] (MPa)\>\"", ",", 
+          "\"\<Bruchwahrscheinlichkeit F(\[Sigma])\>\""}], "}"}]}], ",", 
+       RowBox[{
+       "PlotLabel", "\[Rule]", 
+        "\"\<Weibull-Verteilung mit 95%-Bootstrap-Band\>\""}], ",", 
+       RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", 
+       RowBox[{"PlotRange", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"50", ",", "250"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}]}], "]"}]}], ";"}], " ", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Plot", " ", "der", " ", "realen", " ", "Messpunkte"}], " ", 
+    "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"plotMesspunkte", "=", 
+     RowBox[{"ListPlot", "[", 
+      RowBox[{"datenPunkte", ",", 
+       RowBox[{"PlotStyle", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{"Blue", ",", 
+          RowBox[{"PointSize", "[", "Medium", "]"}]}], "}"}]}]}], "]"}]}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Zusammenf\[UDoubleDot]hren", " ", "der", " ", "Weibull"}], "-", 
+     "Grafikelemente"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"plotWeibullFinal", "=", 
+     RowBox[{"Show", "[", 
+      RowBox[{
+      "plotTheorieKurve", ",", "plotKonfidenzFlaeche", ",", "plotMesspunkte", 
+       ",", 
+       RowBox[{"ImageSize", "\[Rule]", "Large"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Nebeneinander", "-", 
+     RowBox[{
+     "Darstellung", " ", "beider", " ", "Ergebnisse", " ", "im", " ", 
+      "Grid"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"GraphicsGrid", "[", 
+    RowBox[{"{", 
+     RowBox[{"{", 
+      RowBox[{"plotBiegelinie", ",", "plotWeibullFinal"}], "}"}], "}"}], 
+    "]"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"exportDPI", "=", "1000"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"SetDirectory", "[", 
+    RowBox[{"NotebookDirectory", "[", "]"}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Export", "[", 
+    RowBox[{"\"\<a.pdf\>\"", ",", "plotBiegelinie", ",", 
+     RowBox[{"ImageResolution", "\[Rule]", "exportDPI"}]}], "]"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"Export", "[", 
+    RowBox[{"\"\<b.pdf\>\"", ",", "plotWeibullFinal", ",", 
+     RowBox[{"ImageResolution", "\[Rule]", "exportDPI"}]}], "]"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Directory", "[", "]"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{3.9892872961405644`*^9, 3.9892872961405644`*^9}, {
+   3.989287558020403*^9, 3.9892875976803045`*^9}, {3.9892876330909386`*^9, 
+   3.9892876527039623`*^9}, {3.9892880262718887`*^9, 3.989288037242979*^9}, {
+   3.9892880802041416`*^9, 3.9892881942446475`*^9}, {3.989288276436906*^9, 
+   3.989288298213026*^9}, {3.989288343382472*^9, 3.9892883859668303`*^9}, {
+   3.9892885118819695`*^9, 3.98928855812811*^9}, {3.9892885967476444`*^9, 
+   3.989288601871434*^9}, {3.9892886629940977`*^9, 3.989288736339766*^9}, {
+   3.9892887987142*^9, 3.9892888258555956`*^9}, {3.9892888635871973`*^9, 
+   3.9892888723194838`*^9}, {3.989288923617838*^9, 3.989288933147986*^9}, {
+   3.989288988379139*^9, 3.9892890523582716`*^9}, {3.98928909826678*^9, 
+   3.9892891422865667`*^9}, {3.989289288360527*^9, 3.9892893120072656`*^9}, {
+   3.989289363163907*^9, 3.9892894063733273`*^9}, 3.9892905389940367`*^9, {
+   3.9892908691101947`*^9, 3.9892909363164206`*^9}, {3.9892910041636934`*^9, 
+   3.989291012974122*^9}, {3.989291112743665*^9, 
+   3.9892911304324493`*^9}},ExpressionUUID->"6c37e51e-ea31-4928-bc01-\
+9bfadd95cc7d"]
+},
+WindowSize->{1920, 1127},
+WindowMargins->{{-8, Automatic}, {Automatic, -8}},
+FrontEndVersion->"11.1 for Microsoft Windows (64-bit) (April 18, 2017)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 36864, 1013, 3337, "Input", "ExpressionUUID" -> \
+"6c37e51e-ea31-4928-bc01-9bfadd95cc7d"]
+}
+]
+*)
+
